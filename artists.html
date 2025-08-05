@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Artists Gallery</title>
+     <link rel="icon" href="/musicworld/images/music-icon.png" type="image/png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  integrity="sha512-...correctHashHere..."
+  crossorigin="anonymous"
+/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: ' #2d1757;',
+                        secondary: '#9541df; ',
+                        accent: '#7e22ce'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .artist-banner {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(15,14,19,0.9) 0%, rgba(59,7,100,0.8) 100%);
+        }
+        .artist-banner:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(198, 109, 236, 0.918);
+        }
+        .song-item:hover {
+            background-color: rgba(111, 52, 163, 0.795);
+        }
+        .play-btn {
+            transition: all 0.3s ease;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            background-color: #9541df;
+        }
+        .artist-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .artist-details.active {
+            max-height: 1000px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Start -->
+<nav class="navbar flex justify-between items-center px-6 py-4 bg-black bg-opacity-90 fixed top-0 left-0 right-0 w-full z-50 shadow-md">
+  <div class="logo flex items-center gap-2 text-xl font-bold text-purple-400">
+    <i class="fas fa-music"></i>
+    <span>MusicWorld</span>
+  </div>
+
+  <ul class="nav-links hidden md:flex gap-6 items-center text-white font-medium">
+    <li><a href="index.html" class="hover:text-purple-400 transition">Home</a></li>
+    <li><a href="genres/genres.html" class="hover:text-purple-400 transition">Genres</a></li>
+    <li><a href="albums/albums.html" class="hover:text-purple-400 transition">Albums</a></li>
+    <li><a href="artists.html" class="hover:text-purple-400 transition">Artists</a></li>
+    <li><a href="events.html" class="hover:text-purple-400 transition">Events</a></li>
+    <li><a href="login.html" class="hover:text-purple-400 transition">Login</a></li>
+  </ul>
+
+  <!-- Mobile Menu Button -->
+  <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+    <i class="fas fa-bars fa-lg"></i>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-black bg-opacity-95 fixed top-[64px] left-0 w-full z-40 py-6 flex flex-col items-center gap-4 text-white font-medium">
+  <a href="index.html" class="hover:text-purple-400 transition">Home</a>
+  <a href="genres/genres.html" class="hover:text-purple-400 transition">Genres</a>
+  <a href="/musicworld/albums/albums.html" class="hover:text-purple-400 transition">Albums</a>
+  <a href="/musicworld/artists.html" class="hover:text-purple-400 transition">Artists</a>
+  <a href="/musicworld/events.html" class="hover:text-purple-400 transition">Events</a>
+  <a href="/musicworld/login.html" class="hover:text-purple-400 transition">Login</a>
+</div>
+
+<!-- Navbar Script -->
+<script>
+  const menuBtn = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+<!-- Navbar End -->
+
+<body style="background-color: #6d40c2; min-height: 100vh;"></body>
+    <div class="container mx-auto px-4 py-12">
+        <h1 class="text-5xl font-bold text-center mb-16 bg-purple-to-r from-purple-600 to-purple-400 bg-clip-text text-transparent">
+            Welcome to Our Artists Gallery
+        </h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+            <!-- Arijit Singh - Rock -->
+            <div class="artist-card rounded-xl overflow-hidden">
+                <div class="artist-banner relative rounded-xl h-64 flex flex-col justify-end p-6">
+                    <img src="/images/arjit.jpg" alt="Arijit Singh, intense Bollywood playback singer with soulful expression, wearing black jacket against moody lighting" class="absolute inset-0 w-full h-full object-cover -z-10">
+                    <h2 class="text-2xl font-bold mb-1">Arijit Singh</h2>
+                    <p class="text-purple-300 text-sm mb-4">Rock Genre</p>
+                    <button onclick="toggleDetails('arijit')" class="view-more-btn w-full py-2 bg-accent rounded-lg font-medium hover:bg-purple-700 transition">
+                        View More
+                    </button>
+                </div>
+                
+                <div id="arijit" class="artist-details bg-secondary rounded-b-xl px-6 pt-0">
+                    <div class="py-4">
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Personal Details</h3>
+                        <p class="text-sm text-gray-300 mb-4">
+                            Born: April 25, 1987 in Jiaganj, West Bengal, India. Known for his soulful voice and romantic ballads.
+                        </p>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Career Achievements</h3>
+                        <ul class="text-sm text-gray-300 mb-4 list-disc pl-5">
+                            <li>Won Filmfare Award for Best Male Playback Singer</li>
+                            <li>National Film Award for Best Male Playback Singer</li>
+                            <li>Over 1 billion streams across platforms</li>
+                        </ul>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Popular Songs</h3>
+                        <div class="space-y-2 mb-4">
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Tum Hi Ho</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Channa Mereya</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Kesariya</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Abida Parveen - Jazz -->
+            <div class="artist-card rounded-xl overflow-hidden">
+                <div class="artist-banner relative rounded-xl h-64 flex flex-col justify-end p-6">
+                    <img src="/images/perveen.jpg" alt="Abida Parveen, legendary Sufi singer in traditional attire, performing with passionate expression, warm golden lighting" class="absolute inset-0 w-full h-full object-cover -z-10">
+                    <h2 class="text-2xl font-bold mb-1">Abida Parveen</h2>
+                    <p class="text-purple-300 text-sm mb-4">Jazz Genre</p>
+                    <button onclick="toggleDetails('abida')" class="view-more-btn w-full py-2 bg-accent rounded-lg font-medium hover:bg-purple-700 transition">
+                        View More
+                    </button>
+                </div>
+                
+                <div id="abida" class="artist-details bg-secondary rounded-b-xl px-6 pt-0">
+                    <div class="py-4">
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Personal Details</h3>
+                        <p class="text-sm text-gray-300 mb-4">
+                            Born: February 20, 1954 in Larkana, Pakistan. Legendary Sufi singer known for her powerful voice and spiritual performances.
+                        </p>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Career Achievements</h3>
+                        <ul class="text-sm text-gray-300 mb-4 list-disc pl-5">
+                            <li>Pride of Performance awarded by President of Pakistan</li>
+                            <li>Hilal-e-Imtiaz, Pakistan's second highest civilian award</li>
+                            <li>Performed at prestigious venues worldwide</li>
+                        </ul>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Popular Songs</h3>
+                        <div class="space-y-2 mb-4">
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Tere Ishq Nachaya</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Chaap Tilak</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Allah Hoo</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Atif Aslam - Pop -->
+            <div class="artist-card rounded-xl overflow-hidden">
+                <div class="artist-banner relative rounded-xl h-64 flex flex-col justify-end p-6">
+                    <img src="/images/atif.jpg" alt="Atif Aslam, energetic pop singer in casual attire performing on stage with dynamic lighting" class="absolute inset-0 w-full h-full object-cover -z-10">
+                    <h2 class="text-2xl font-bold mb-1">Atif Aslam</h2>
+                    <p class="text-purple-300 text-sm mb-4">Pop Genre</p>
+                    <button onclick="toggleDetails('atif')" class="view-more-btn w-full py-2 bg-accent rounded-lg font-medium hover:bg-purple-700 transition">
+                        View More
+                    </button>
+                </div>
+                
+                <div id="atif" class="artist-details bg-secondary rounded-b-xl px-6 pt-0">
+                    <div class="py-4">
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Personal Details</h3>
+                        <p class="text-sm text-gray-300 mb-4">
+                            Born: March 12, 1983 in Wazirabad, Pakistan. One of the most popular pop singers in South Asia.
+                        </p>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Career Achievements</h3>
+                        <ul class="text-sm text-gray-300 mb-4 list-disc pl-5">
+                            <li>Won numerous Lux Style Awards and Filmfare Awards</li>
+                            <li>First Pakistani singer to perform at Royal Albert Hall</li>
+                            <li>Over 10 million records sold worldwide</li>
+                        </ul>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Popular Songs</h3>
+                        <div class="space-y-2 mb-4">
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Tere Bin</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Pehli Nazar Mein</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Jeene Laga Hoon</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Karan Aujla - Rap -->
+            <div class="artist-card rounded-xl overflow-hidden">
+                <div class="artist-banner relative rounded-xl h-64 flex flex-col justify-end p-6">
+                    <img src="/images/karan.jpg" alt="Karan Aujla, stylish Punjabi rapper in streetwear with urban background, confident expression" class="absolute inset-0 w-full h-full object-cover -z-10">
+                    <h2 class="text-2xl font-bold mb-1">Karan Aujla</h2>
+                    <p class="text-purple-300 text-sm mb-4">Rap Genre</p>
+                    <button onclick="toggleDetails('karan')" class="view-more-btn w-full py-2 bg-accent rounded-lg font-medium hover:bg-purple-700 transition">
+                        View More
+                    </button>
+                </div>
+                
+                <div id="karan" class="artist-details bg-secondary rounded-b-xl px-6 pt-0">
+                    <div class="py-4">
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Personal Details</h3>
+                        <p class="text-sm text-gray-300 mb-4">
+                            Born: January 1, 1994 in Ghurala, Punjab, India. Contemporary Punjabi rapper and lyricist.
+                        </p>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Career Achievements</h3>
+                        <ul class="text-sm text-gray-300 mb-4 list-disc pl-5">
+                            <li>Punjabi Music Award for Best Urban Single</li>
+                            <li>Massive following on social media platforms</li>
+                            <li>Pioneer of new wave Punjabi rap music</li>
+                        </ul>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Popular Songs</h3>
+                        <div class="space-y-2 mb-4">
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Don't Look</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">T-Shirt</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Chitta</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nusrat Fateh Ali Khan - Classical -->
+            <div class="artist-card rounded-xl overflow-hidden">
+                <div class="artist-banner relative rounded-xl h-64 flex flex-col justify-end p-6">
+                    <img src="/images/nusrat.jpg" alt="Nusrat Fateh Ali Khan, legendary Qawwali maestro in traditional shalwar kameez, performing with intense expression" class="absolute inset-0 w-full h-full object-cover -z-10">
+                    <h2 class="text-2xl font-bold mb-1">Nusrat Fateh Ali Khan</h2>
+                    <p class="text-purple-300 text-sm mb-4">Classical Genre</p>
+                    <button onclick="toggleDetails('nusrat')" class="view-more-btn w-full py-2 bg-accent rounded-lg font-medium hover:bg-purple-700 transition">
+                        View More
+                    </button>
+                </div>
+                
+                <div id="nusrat" class="artist-details bg-secondary rounded-b-xl px-6 pt-0">
+                    <div class="py-4">
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Personal Details</h3>
+                        <p class="text-sm text-gray-300 mb-4">
+                            Born: October 13, 1948 in Faisalabad, Pakistan. Considered one of the greatest Qawwali singers of all time.
+                        </p>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Career Achievements</h3>
+                        <ul class="text-sm text-gray-300 mb-4 list-disc pl-5">
+                            <li>Legacy Award from UK Asian Music Awards</li>
+                            <li>Numerous honorary degrees and international recognitions</li>
+                            <li>Brought Qawwali music to global audiences</li>
+                        </ul>
+                        
+                        <h3 class="font-bold text-lg mb-2 border-b border-purple-800 pb-1">Popular Songs</h3>
+                        <div class="space-y-2 mb-4">
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Afreen Afreen</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Mast Qalandar</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="song-item flex justify-between items-center p-2 rounded-lg">
+                                <span class="text-sm">Yeh Jo Halka Halka</span>
+                                <button class="play-btn w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDetails(artistId) {
+            const details = document.getElementById(artistId);
+            details.classList.toggle('active');
+            
+            const btn = document.querySelector(`[onclick="toggleDetails('${artistId}')"]`);
+            if (details.classList.contains('active')) {
+                btn.textContent = 'Show Less';
+            } else {
+                btn.textContent = 'View More';
+            }
+        }
+    </script>
+</body>
+</html>

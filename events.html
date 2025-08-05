@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MusicWorld - Events</title>
+   <link rel="icon" href="/musicworld/images/music-icon.png" type="image/png" />
+
+  <!-- ✅ Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- ✅ Font Awesome for icons -->
+ <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  crossorigin="anonymous"
+/>
+
+  <style>
+    body {
+      margin: 0;
+      background: #1a0033;
+      color: #ddd;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 100px 0 30px; /* Pushed down due to navbar height */
+      color: #c79aff;
+      text-shadow: 0 0 10px #b366ff;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 0 40px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #2b003b;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px #a64dff;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px #c079ff;
+    }
+
+    .event-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 12px #bb99ff;
+    }
+
+    .card h3 {
+      margin: 10px 0 8px;
+      color: #e0c8ff;
+    }
+
+    .card p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .card p strong {
+      color: #d6b3ff;
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar Start -->
+<nav class="navbar flex justify-between items-center px-6 py-4 bg-black bg-opacity-90 fixed top-0 left-0 right-0 w-full z-50 shadow-md">
+  <div class="logo flex items-center gap-2 text-xl font-bold text-purple-400">
+    <i class="fas fa-music"></i>
+    <span>MusicWorld</span>
+  </div>
+
+  <ul class="nav-links hidden md:flex gap-6 items-center text-white font-medium">
+    <li><a href="index.html" class="hover:text-purple-400 transition">Home</a></li>
+    <li><a href="genres/genres.html" class="hover:text-purple-400 transition">Genres</a></li>
+    <li><a href="albums/albums.html" class="hover:text-purple-400 transition">Albums</a></li>
+    <li><a href="artists.html" class="hover:text-purple-400 transition">Artists</a></li>
+    <li><a href="events.html" class="hover:text-purple-400 transition">Events</a></li>
+    <li><a href="login.html" class="hover:text-purple-400 transition">Login</a></li>
+  </ul>
+
+  <!-- Mobile Menu Button -->
+  <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+    <i class="fas fa-bars fa-lg"></i>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden bg-black bg-opacity-95 fixed top-[64px] left-0 w-full z-40 py-6 flex flex-col items-center gap-4 text-white font-medium">
+  <a href="index.html" class="hover:text-purple-400 transition">Home</a>
+  <a href="genres/genres.html" class="hover:text-purple-400 transition">Genres</a>
+  <a href="albums/albums.html" class="hover:text-purple-400 transition">Albums</a>
+  <a href="artists.html" class="hover:text-purple-400 transition">Artists</a>
+  <a href="events.html" class="hover:text-purple-400 transition">Events</a>
+  <a href="login.html" class="hover:text-purple-400 transition">Login</a>
+</div>
+
+<!-- Navbar Script -->
+<script>
+  const menuBtn = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+<!-- Navbar End -->
+
+
+  <h1>🎵 MusicWorld Events 🎵</h1>
+
+  <div class="events-grid">
+    <!-- Event Cards Start -->
+    <div class="card">
+      <img src="images/arjit.jpg" alt="Arijit Singh" class="event-img" />
+      <h3>Rocking Karachi Nights</h3>
+      <p><strong>Artist:</strong> Arijit Singh</p>
+      <p><strong>Genre:</strong> Rock</p>
+      <p><strong>Date:</strong> 2025-08-15</p>
+      <p><strong>Location:</strong> Karachi Arena</p>
+    </div>
+
+    <div class="card">
+      <img src="images/bayaan.jpg" alt="Bayaan" class="event-img" />
+      <h3>Bayaan Live Performance</h3>
+      <p><strong>Artist:</strong> Bayaan</p>
+      <p><strong>Genre:</strong> Rock</p>
+      <p><strong>Date:</strong> 2025-08-22</p>
+      <p><strong>Location:</strong> Lahore Music Hall</p>
+    </div>
+
+    <div class="card">
+      <img src="images/perveen.jpg" alt="Abida Perveen" class="event-img" />
+      <h3>Jazz Evening with Abida Perveen</h3>
+      <p><strong>Artist:</strong> Abida Perveen</p>
+      <p><strong>Genre:</strong> Jazz</p>
+      <p><strong>Date:</strong> 2025-09-10</p>
+      <p><strong>Location:</strong> Multan Jazz Club</p>
+    </div>
+
+    <div class="card">
+      <img src="images/mekaal.jpg" alt="Mekaal Hasan Band" class="event-img" />
+      <h3>Mekaal Hasan Band Live</h3>
+      <p><strong>Artist:</strong> Mekaal Hasan Band</p>
+      <p><strong>Genre:</strong> Jazz</p>
+      <p><strong>Date:</strong> 2025-09-17</p>
+      <p><strong>Location:</strong> Islamabad Jazz Fest</p>
+    </div>
+
+    <div class="card">
+      <img src="images/atif.jpg" alt="Atif Aslam" class="event-img" />
+      <h3>Pop Fest with Atif Aslam</h3>
+      <p><strong>Artist:</strong> Atif Aslam</p>
+      <p><strong>Genre:</strong> Pop</p>
+      <p><strong>Date:</strong> 2025-08-20</p>
+      <p><strong>Location:</strong> Islamabad Amphitheatre</p>
+    </div>
+
+    <div class="card">
+      <img src="images/nehaal.jpg" alt="Nehaal Naseem" class="event-img" />
+      <h3>Pop Icons Live with Nehaal Naseem</h3>
+      <p><strong>Artist:</strong> Nehaal Naseem</p>
+      <p><strong>Genre:</strong> Pop</p>
+      <p><strong>Date:</strong> 2025-08-28</p>
+      <p><strong>Location:</strong> Karachi City Hall</p>
+    </div>
+
+    <div class="card">
+      <img src="images/karan.jpg" alt="Karan Aujla" class="event-img" />
+      <h3>Rap Stars Night with Karan Aujla</h3>
+      <p><strong>Artist:</strong> Karan Aujla</p>
+      <p><strong>Genre:</strong> Rap</p>
+      <p><strong>Date:</strong> 2025-09-05</p>
+      <p><strong>Location:</strong> Lahore Arena</p>
+    </div>
+
+    <div class="card">
+      <img src="images/shubh.jpg" alt="Shubh" class="event-img" />
+      <h3>Rap Stars Night with Shubh</h3>
+      <p><strong>Artist:</strong> Shubh</p>
+      <p><strong>Genre:</strong> Rap</p>
+      <p><strong>Date:</strong> 2025-09-12</p>
+      <p><strong>Location:</strong> Islamabad Amphitheatre</p>
+    </div>
+
+    <div class="card">
+      <img src="images/nusrat.jpg" alt="Nusrat Fateh Ali Khan" class="event-img" />
+      <h3>Classical Night with Nusrat Fateh Ali Khan</h3>
+      <p><strong>Artist:</strong> Nusrat Fateh Ali Khan</p>
+      <p><strong>Genre:</strong> Classical</p>
+      <p><strong>Date:</strong> 2025-08-25</p>
+      <p><strong>Location:</strong> Karachi Opera House</p>
+    </div>
+
+    <div class="card">
+      <img src="images/rahat.jpg" alt="Rahat Fateh Ali Khan" class="event-img" />
+      <h3>Classical Night with Rahat Fateh Ali Khan</h3>
+      <p><strong>Artist:</strong> Rahat Fateh Ali Khan</p>
+      <p><strong>Genre:</strong> Classical</p>
+      <p><strong>Date:</strong> 2025-09-02</p>
+      <p><strong>Location:</strong> Lahore Opera House</p>
+    </div>
+    <!-- Event Cards End -->
+  </div>
+</body>
+</html>
